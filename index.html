@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문맥 연금술사 - 초등 문해력·어휘 추론 웹앱</title>
+  <meta name="description" content="근거를 찾아 어휘의 원소를 모으는 초등 문해력 학습 웹앱">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/teacher.css">
+</head>
+<body>
+  <div id="app" class="app-root">
+
+    <!-- ================= 1. 초기 접속 및 학년 선택 화면 (온보딩) ================= -->
+    <section id="view-onboarding" class="app-view active">
+      <div class="onboarding-container">
+        <!-- 상단 배너 -->
+        <div class="onboarding-brand-box">
+          <div class="alchemy-flask-emblem">⚗️✨</div>
+          <h1 class="service-main-title">문맥 연금술사</h1>
+          <p class="service-subtitle">근거를 찾아 어휘의 원소를 모으는 초등 문해력 학습 웹앱</p>
+          <div class="onboarding-badge-strip">
+            <span class="badge-feature">🎯 2단계 근거 추론</span>
+            <span class="badge-feature">⏱️ 4초 생각 쿨타임</span>
+            <span class="badge-feature">🎴 원소 카드 도감</span>
+          </div>
+        </div>
+
+        <!-- 학생 정보 입력 카드 -->
+        <div class="onboarding-card">
+          <div class="form-section">
+            <label for="input-student-name" class="input-label">
+              <span class="label-icon">👤</span> 학생 이름 또는 별명
+            </label>
+            <input type="text" id="input-student-name" class="input-text-large" 
+                   placeholder="이름을 입력하세요 (예: 슬기로운 다람쥐)" maxlength="10">
+          </div>
+
+          <div class="form-section">
+            <label class="input-label">
+              <span class="label-icon">🎒</span> 학습할 학년군을 선택하세요
+            </label>
+            <div class="grade-select-group">
+              <button type="button" class="btn-grade-select active" data-grade="3-4">
+                <span class="grade-icon">🌱</span>
+                <span class="grade-title">3~4학년군</span>
+                <span class="grade-desc">기초 문맥 파악 및 일상 어휘</span>
+              </button>
+              <button type="button" class="btn-grade-select" data-grade="5-6">
+                <span class="grade-icon">🌳</span>
+                <span class="grade-title">5~6학년군</span>
+                <span class="grade-desc">비판적 독해 및 개념·한자 어휘</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-start-learning" class="btn btn-cta">
+            연금술 학습 시작하기 🔮
+          </button>
+
+          <!-- 하단 선생님 모드 직행 링크 -->
+          <div class="onboarding-footer-links">
+            <button type="button" id="btn-teacher-mode-direct" class="link-btn">
+              👩‍🏫 선생님 모드 열기 (학급 대시보드)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. 학생 메인 학습 화면 ================= -->
+    <section id="view-student" class="app-view">
+      <!-- 공통 상단 네비게이션 헤더 -->
+      <header class="student-global-header">
+        <div class="header-inner">
+          <!-- 좌측: 로고 및 접속 학생 정보 -->
+          <div class="header-left">
+            <div class="brand-logo" onclick="window.app?.switchTab('quiz')">
+              <span class="logo-icon">⚗️</span>
+              <span class="logo-text">문맥 연금술사</span>
+            </div>
+            <div class="student-profile-chip">
+              <span class="avatar-dot"></span>
+              <span id="header-student-name" class="profile-name">학습자</span>
+              <span id="header-grade-badge" class="badge-grade">3~4학년군</span>
+            </div>
+          </div>
+
+          <!-- 중앙: 3개 탭 네비게이션 -->
+          <nav class="header-center-nav">
+            <button class="nav-tab-btn active" data-nav-tab="quiz">
+              <span class="tab-icon">📖</span>
+              <span class="tab-label">문맥 추론 퀴즈</span>
+            </button>
+            <button class="nav-tab-btn" data-nav-tab="collection">
+              <span class="tab-icon">🎴</span>
+              <span class="tab-label">단어 카드 도감</span>
+              <span id="header-card-count" class="tab-counter-badge">0장</span>
+            </button>
+            <button class="nav-tab-btn" data-nav-tab="workshop">
+              <span class="tab-icon">⚗️</span>
+              <span class="tab-label">연금술 공방</span>
+              <span id="header-potion-count" class="tab-potion-badge">0개</span>
+            </button>
+          </nav>
+
+          <!-- 우측: 유틸리티 버튼들 -->
+          <div class="header-right-utils">
+            <button id="btn-sound-toggle" class="btn btn-icon-text" title="소리 켜기/끄기">
+              🔊 소리 켬
+            </button>
+            <button id="btn-header-settings" class="btn btn-icon-text" title="학습 설정 및 현황">
+              ⚙️ 설정·현황
+            </button>
+            <button id="btn-header-teacher-mode" class="btn btn-teacher-portal">
+              👩‍🏫 선생님 모드
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 탭 뷰 컨테이너 영역 -->
+      <main class="student-main-content">
+        <!-- 탭 1: 문맥 추론 퀴즈 화면 -->
+        <div id="tab-quiz-content" class="tab-panel active"></div>
+
+        <!-- 탭 2: 단어 카드 도감 화면 -->
+        <div id="tab-collection-content" class="tab-panel"></div>
+
+        <!-- 탭 3: 연금술 공방 미리보기 화면 -->
+        <div id="tab-workshop-content" class="tab-panel"></div>
+      </main>
+    </section>
+
+    <!-- ================= 3. 선생님 모드 화면 ================= -->
+    <section id="view-teacher" class="app-view">
+      <!-- js/teacher.js에서 동적으로 렌더링 -->
+    </section>
+
+    <!-- ================= 모달 컨테이너 ================= -->
+    <!-- 정답 보상 및 어휘 학습 모달 -->
+    <div id="modal-reward" class="modal-backdrop"></div>
+
+    <!-- 카드 상세 모달 -->
+    <div id="modal-card-detail" class="modal-backdrop"></div>
+
+    <!-- 학생 설정 및 현황 모달 -->
+    <div id="modal-settings" class="modal-backdrop"></div>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

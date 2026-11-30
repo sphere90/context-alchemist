@@ -1,0 +1,2810 @@
+/* ==========================================================================
+   문맥 연금술사 - 단어 카드 도감 & 연금술 공방 전용 스타일 (cards.css)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 단어 카드 도감 (Collection View)
+   ========================================================================== */
+.collection-view-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 수집 요약 헤더 카드 */
+.collection-header-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 1px solid #E2E8F0;
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.collection-summary-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.collection-trophy-badge {
+  font-size: 2.2rem;
+  background: #FEF3C7;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #FCD34D;
+}
+
+.collection-summary-info h3 {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1E1B4B;
+}
+
+.collection-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.collection-subtitle strong {
+  color: var(--color-indigo);
+}
+
+/* 학년군 통합/개별 선택 필터 바 */
+.grade-group-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed #E2E8F0;
+}
+
+.grade-filter-btn {
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grade-filter-btn:hover {
+  background: #EEF2FF;
+  border-color: #A5B4FC;
+  color: #4338CA;
+}
+
+.grade-filter-btn.active {
+  background: #312E81;
+  border-color: #312E81;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(49, 46, 129, 0.25);
+}
+
+.card-top-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card-gradegroup-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #0F172A;
+  backdrop-filter: blur(4px);
+}
+
+.uncollected-grade-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  background: #E2E8F0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* 등급별 필터 알약 버튼 */
+.collection-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-pill {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 1px solid #E2E8F0;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: var(--text-main);
+}
+
+.filter-pill.active {
+  background: #312E81;
+  border-color: #312E81;
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-pill.grade-s.active {
+  background: #D97706;
+  border-color: #D97706;
+}
+
+.filter-pill.grade-a.active {
+  background: #4F46E5;
+  border-color: #4F46E5;
+}
+
+.filter-pill.grade-c.active {
+  background: #64748B;
+  border-color: #64748B;
+}
+
+/* 원소 속성 필터 바 */
+.element-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.filter-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 0.3rem;
+}
+
+.element-filter-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.element-filter-btn:hover {
+  border-color: #94A3B8;
+  color: var(--text-main);
+}
+
+.element-filter-btn.active {
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border-color: #0F172A;
+  color: #0F172A;
+}
+
+/* 단어 카드 도감 정렬 바 */
+.collection-sort-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.sort-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 0.3rem;
+}
+
+.sort-btn-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sort-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0F172A;
+}
+
+.sort-btn.active {
+  background: #4F46E5;
+  border-color: #4338CA;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+}
+
+/* 정답 보상 모달 내 랜덤 원소 정제 안내 배너 */
+.random-element-infusion-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem 0;
+  animation: pulseGlow 2.5s infinite;
+}
+
+.random-element-infusion-tag .dice-icon {
+  font-size: 1.25rem;
+  animation: spin 3s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   도감 카드 그리드 & 카드 아이템 디자인
+   ========================================================================== */
+.cards-display-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.no-cards-placeholder {
+  grid-column: 1 / -1;
+  background: #FFFFFF;
+  border: 2px dashed #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.no-cards-placeholder .placeholder-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* 카드 아이템 공통 */
+.alchemy-card-item {
+  border-radius: var(--radius-lg);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+/* 1. 미획득 카드 (실루엣 형태) */
+.alchemy-card-item.uncollected {
+  background: #F1F5F9;
+  border: 2px dashed #CBD5E1;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uncollected-silhouette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 1.5rem;
+  opacity: 0.6;
+}
+
+.uncollected-silhouette .lock-glyph {
+  font-size: 2rem;
+}
+
+.uncollected-silhouette .unknown-text {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #94A3B8;
+}
+
+.uncollected-category {
+  font-size: 0.8rem;
+  background: #E2E8F0;
+  color: #64748B;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+}
+
+.uncollected-hint {
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
+
+/* 2. 획득한 카드 (화려한 원소 연금술 스타일) */
+.alchemy-card-item.collected {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  box-shadow: var(--shadow-md);
+  min-height: 270px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.alchemy-card-item.collected:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-inner-frame {
+  padding: 1.25rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.85rem;
+  position: relative;
+}
+
+/* 등급별 테두리 및 광원 */
+.alchemy-card-item.collected.grade-s {
+  border-color: #F59E0B;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.25);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+}
+
+.alchemy-card-item.collected.grade-s:hover {
+  box-shadow: 0 8px 26px rgba(245, 158, 11, 0.45);
+}
+
+.alchemy-card-item.collected.grade-a {
+  border-color: #6366F1;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.2);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+}
+
+.alchemy-card-item.collected.grade-c {
+  border-color: #CBD5E1;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-elem-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.card-grade-badge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.card-grade-badge.grade-s {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FCD34D;
+}
+
+.card-grade-badge.grade-a {
+  background: #EEF2FF;
+  color: #4338CA;
+  border: 1px solid #C7D2FE;
+}
+
+.card-grade-badge.grade-c {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #E2E8F0;
+}
+
+/* 카드 중앙 심볼 */
+.card-center-sigil {
+  flex: 1;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sigil-glow {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  opacity: 0.18;
+  filter: blur(12px);
+}
+
+.sigil-icon {
+  font-size: 3rem;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+}
+
+/* 카드 하단 정보 */
+.card-bottom-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-word-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1E293B;
+  letter-spacing: -0.3px;
+}
+
+.card-short-meaning {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-inspect-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-indigo);
+  text-align: right;
+  padding-top: 0.4rem;
+  border-top: 1px dashed #E2E8F0;
+}
+
+/* ==========================================================================
+   2. 정답 보상 모달 전용 카드 연출 (modal-reward)
+   ========================================================================== */
+.reward-modal-box {
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.reward-header .confetti-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.4rem;
+  animation: floatBounce 2s infinite ease-in-out;
+}
+
+.reward-header h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1E1B4B;
+  margin-bottom: 0.35rem;
+}
+
+.reward-attempt-summary {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.reward-attempt-summary strong {
+  color: #D97706;
+}
+
+/* 획득 카드 쇼케이스 */
+.earned-card-showcase {
+  width: 200px;
+  height: 260px;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 3px solid #F59E0B;
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounceIn 0.5s ease-out;
+}
+
+.showcase-card-inner {
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.card-meta-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.75rem;
+}
+
+.elem-pill {
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.grade-pill {
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.grade-pill.grade-s { background: #FEF3C7; color: #B45309; }
+.grade-pill.grade-a { background: #EEF2FF; color: #4338CA; }
+.grade-pill.grade-c { background: #F1F5F9; color: #64748B; }
+
+.showcase-sigil .large-sigil-icon {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+}
+
+.showcase-word {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1E293B;
+}
+
+.grade-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 어휘 학습 카드 */
+.vocab-learning-box {
+  width: 100%;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.vocab-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #4338CA;
+  background: #E0E7FF;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+}
+
+.vocab-def-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.45;
+}
+
+.vocab-context-text, .vocab-daily-text {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.modal-reward-actions {
+  display: flex;
+  gap: 0.85rem;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   3. 카드 상세 모달 (modal-card-detail)
+   ========================================================================== */
+.card-detail-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card-large-visual {
+  background: #FFFFFF;
+  border: 3px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 310px;
+  box-shadow: var(--shadow-md);
+}
+
+.card-large-visual.grade-s { border-color: #F59E0B; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3); }
+.card-large-visual.grade-a { border-color: #6366F1; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25); }
+.card-large-visual.grade-c { border-color: #94A3B8; }
+
+.visual-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.visual-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.visual-sigil {
+  font-size: 3.8rem;
+}
+
+.visual-word {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #1E293B;
+}
+
+.visual-footer {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.card-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.info-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.info-text {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.highlight-meaning {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1E1B4B;
+}
+
+.elem-info-block {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  border: 1px solid #E2E8F0;
+}
+
+/* ==========================================================================
+   4. 연금술 공방 전용 스타일 (Workshop View)
+   ========================================================================== */
+.workshop-view-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 상단 버프 배너 */
+.workshop-buff-banner {
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.workshop-buff-banner.no-buff {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.workshop-buff-banner.has-buff {
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border: 2px solid #10B981;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+}
+
+.buff-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.buff-banner-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+}
+
+.buff-banner-tag {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #065F46;
+  text-transform: uppercase;
+}
+
+.buff-banner-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.buff-banner-title strong {
+  color: #059669;
+}
+
+.buff-guide-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.btn-clear-buff {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.75rem;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+.btn-clear-buff:hover {
+  background: #FEF2F2;
+  border-color: #F87171;
+  color: #DC2626;
+}
+
+/* 공방 서브 탭 내비게이션 */
+.workshop-nav-tabs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 0.5rem;
+}
+
+.workshop-tab-btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: #F1F5F9;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.workshop-tab-btn:hover {
+  background: #E2E8F0;
+  color: var(--text-main);
+}
+
+.workshop-tab-btn.active {
+  background: #FFFFFF;
+  color: #4F46E5;
+  border: 2px solid #E2E8F0;
+  border-bottom-color: #FFFFFF;
+  margin-bottom: -2px;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+}
+
+.inventory-badge {
+  background: var(--color-indigo);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   가마솥 연성실 (Cauldron Workspace)
+   ========================================================================== */
+.cauldron-workspace-panel {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 1px solid #E2E8F0;
+  box-shadow: var(--shadow-md);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 가마솥 중앙 무대 */
+.cauldron-center-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  position: relative;
+  width: 100%;
+}
+
+.magic-circle-rune {
+  position: absolute;
+  top: 15px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 2px dashed rgba(99, 102, 241, 0.35);
+  animation: spinSlow 20s linear infinite;
+  pointer-events: none;
+}
+
+.cauldron-pot-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cauldron-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  opacity: 0.35;
+  filter: blur(25px);
+  transition: background 0.5s ease;
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.cauldron-pot {
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle at 35% 30%, #334155 0%, #0F172A 80%);
+  border-radius: 50%;
+  border: 4px solid #475569;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3), inset 0 -8px 16px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cauldron-glyph {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.4));
+  animation: floatBounce 3s infinite ease-in-out;
+}
+
+.brewing-active .cauldron-pot {
+  animation: shakeWrong 0.3s infinite;
+}
+
+.boiling-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.boiling-bubbles .bubble {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: bubbleRise 1s infinite ease-out;
+}
+
+.bubble.b1 { left: 20%; bottom: 20%; animation-delay: 0.1s; }
+.bubble.b2 { left: 65%; bottom: 25%; animation-delay: 0.3s; }
+.bubble.b3 { left: 35%; bottom: 15%; animation-delay: 0.5s; }
+.bubble.b4 { left: 75%; bottom: 30%; animation-delay: 0.7s; }
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  50% { opacity: 1; transform: translateY(-40px) scale(1.1); }
+  100% { transform: translateY(-80px) scale(1.3); opacity: 0; }
+}
+
+.cauldron-status-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+  min-height: 28px;
+}
+
+.cauldron-status-text strong {
+  color: var(--color-indigo);
+}
+
+/* 4개 원소 투입 슬롯 랙 */
+.cauldron-rack-header {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+}
+
+.rack-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.btn-clear-all-slots {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+  color: #DC2626;
+  border-color: #FECACA;
+}
+
+.btn-clear-all-slots:hover {
+  background: #FEF2F2;
+  border-color: #EF4444;
+}
+
+.infusion-slots-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 680px;
+}
+
+.infusion-slot {
+  width: 115px;
+  height: 115px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+  background: var(--bg-subtle);
+  user-select: none;
+}
+
+.infusion-slot.empty {
+  border: 2px dashed #CBD5E1;
+  color: var(--text-muted);
+}
+
+.infusion-slot.filled {
+  background: #FFFFFF;
+  border: 2px solid #4F46E5;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.2);
+}
+
+.infusion-slot.filled.elem-fire { border-color: var(--elem-fire); background: var(--elem-fire-bg); }
+.infusion-slot.filled.elem-water { border-color: var(--elem-water); background: var(--elem-water-bg); }
+.infusion-slot.filled.elem-wind { border-color: var(--elem-wind); background: var(--elem-wind-bg); }
+.infusion-slot.filled.elem-earth { border-color: var(--elem-earth); background: var(--elem-earth-bg); }
+
+.slot-number-tag {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.slot-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.empty-plus {
+  font-size: 1.5rem;
+  color: #94A3B8;
+  line-height: 1;
+}
+
+.empty-label {
+  font-size: 0.72rem;
+  color: #94A3B8;
+}
+
+.slot-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.slot-elem-icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.slot-elem-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1E293B;
+}
+
+.btn-remove-slot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.1);
+  color: #334155;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.btn-remove-slot:hover {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+.slot-fusion-plus {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #94A3B8;
+}
+
+/* 4원소 궁극체 전용 화려한 무지개 효과 */
+.ultimate-four-aura {
+  box-shadow: 0 0 35px rgba(245, 158, 11, 0.4), 0 0 15px rgba(139, 92, 246, 0.3) !important;
+  border-color: #F59E0B !important;
+}
+
+.rainbow-rune {
+  border-color: #F59E0B !important;
+  animation: spinSlow 10s linear infinite, rainbowGlow 4s infinite linear !important;
+}
+
+@keyframes rainbowGlow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.btn-ultimate-brew {
+  background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 50%, #F59E0B 100%) !important;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5) !important;
+}
+
+/* 연성 CTA 버튼 */
+.brew-action-row {
+  width: 100%;
+  max-width: 440px;
+}
+
+.btn-brew-cauldron {
+  width: 100%;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-brew-cauldron:disabled {
+  background: #CBD5E1;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-brew-cauldron:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(245, 158, 11, 0.55);
+}
+
+/* 원소 선택 가방 바 */
+.cauldron-inventory-bar {
+  width: 100%;
+  background: var(--bg-subtle);
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bar-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.bar-header h5 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1E1B4B;
+}
+
+.bar-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.elem-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.elem-pick-card {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.elem-pick-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--color-indigo);
+  box-shadow: var(--shadow-md);
+}
+
+.elem-pick-card.selected-stock {
+  border-color: #F59E0B;
+  background: #FFFBEB;
+}
+
+.elem-pick-card.empty-stock {
+  opacity: 0.5;
+  filter: grayscale(0.7);
+  cursor: not-allowed;
+}
+
+.pick-icon {
+  font-size: 2rem;
+}
+
+.pick-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pick-name {
+  font-size: 0.95rem;
+  color: #1E293B;
+}
+
+.pick-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.pick-count strong {
+  color: var(--color-indigo);
+}
+
+/* ==========================================================================
+   2. 연금술사 비전서 (진짜 양면 책 모양 Grimoire Book & 직관적 레시피)
+   ========================================================================== */
+.grimoire-book-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.grimoire-top-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(135deg, #2D1A10 0%, #451E0E 100%);
+  border-radius: var(--radius-md);
+  color: #FEF3C7;
+  border: 1px solid #78350F;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.book-title-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+}
+
+.book-emblem {
+  font-size: 1.35rem;
+}
+
+.grimoire-summary-tag {
+  font-size: 0.88rem;
+  color: #FDE68A;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.grimoire-summary-tag strong {
+  color: #FBBF24;
+}
+
+/* 진짜 가죽 표지 컨테이너 */
+.grimoire-leather-cover {
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #45220F 0%, #291206 100%);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 45px rgba(20, 10, 5, 0.45), 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 4px solid #78350F;
+  outline: 2px solid #D97706;
+  outline-offset: -8px;
+}
+
+/* 모서리 황동 장식 */
+.grimoire-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 4px solid #F59E0B;
+  z-index: 5;
+  pointer-events: none;
+}
+.grimoire-corner.top-left {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 10px;
+}
+.grimoire-corner.top-right {
+  top: 10px;
+  right: 10px;
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 10px;
+}
+.grimoire-corner.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 10px;
+}
+.grimoire-corner.bottom-right {
+  bottom: 10px;
+  right: 10px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 10px;
+}
+
+/* 북마크 리본 */
+.grimoire-bookmark-ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 55px;
+  background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  z-index: 6;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  pointer-events: none;
+}
+
+/* 양면 펼침 페이지 */
+.grimoire-pages-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 560px;
+  background: #FDFBF7;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(180, 83, 9, 0.12), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* 책 중앙 제본 골짜기 및 3D 그림자 */
+.grimoire-spine-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 48px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(40, 20, 10, 0.16) 0%,
+    rgba(40, 20, 10, 0.28) 35%,
+    rgba(20, 10, 5, 0.38) 50%,
+    rgba(40, 20, 10, 0.28) 65%,
+    rgba(40, 20, 10, 0.16) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* 각 페이지 공통 속성 */
+.grimoire-page {
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(to right, #FFFDF9 0%, #FAF6EE 100%);
+  font-family: var(--font-body);
+}
+
+.left-page {
+  padding-right: 2.25rem;
+  border-right: 1px solid #E5D5C5;
+  background: linear-gradient(to right, #FAF5EA 0%, #F5EDE0 95%, #ECE0CF 100%);
+}
+
+.right-page {
+  padding-left: 2.25rem;
+  background: linear-gradient(to right, #ECE0CF 0%, #FAF5EA 5%, #FFFDF9 100%);
+}
+
+/* 4원소 궁극체 전용 페이지 연출 */
+.right-page.ultimate-grimoire-page {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FAF5FF 100%);
+}
+
+/* 페이지 헤더 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dashed #D6C7B2;
+  margin-bottom: 1rem;
+}
+
+.left-header {
+  gap: 0.5rem;
+}
+
+.page-ornament {
+  font-size: 1.1rem;
+  color: #B45309;
+}
+
+.page-heading {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #451E0E;
+  margin: 0;
+  flex: 1;
+}
+
+.page-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #92400E;
+  letter-spacing: 1px;
+}
+
+/* 리본형 필터 버튼 */
+.book-category-ribbons {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ribbon-btn {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid #D6C7B2;
+  background: #F2E9DB;
+  color: #6B4E3D;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ribbon-btn:hover {
+  background: #E8DCCB;
+  color: #451E0E;
+}
+
+.ribbon-btn.active {
+  background: #451E0E;
+  border-color: #291206;
+  color: #FEF3C7;
+  box-shadow: 0 2px 6px rgba(69, 30, 14, 0.3);
+}
+
+.ribbon-btn.gold-ribbon.active {
+  background: #B45309;
+  border-color: #78350F;
+  color: #FFFFFF;
+}
+
+/* 왼쪽 페이지: 레시피 목록 (스크롤) */
+.book-index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  overflow-y: auto;
+  max-height: 380px;
+  padding-right: 0.4rem;
+}
+
+.book-index-list::-webkit-scrollbar {
+  width: 5px;
+}
+.book-index-list::-webkit-scrollbar-thumb {
+  background: #C4B5A5;
+  border-radius: 4px;
+}
+
+.book-recipe-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #E5D7C6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.book-recipe-row:hover {
+  background: #FFFFFF;
+  border-color: #B45309;
+  transform: translateX(3px);
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.12);
+}
+
+.book-recipe-row.selected {
+  background: #FEF3C7;
+  border: 1.5px solid #D97706;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
+}
+
+.row-num {
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #92400E;
+  opacity: 0.8;
+  width: 18px;
+}
+
+.row-icon {
+  font-size: 1.35rem;
+}
+
+.row-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.row-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #291206;
+}
+
+.row-formula-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+}
+
+.rf-icon {
+  display: inline-flex;
+}
+
+.rf-plus {
+  color: #B45309;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.row-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-full);
+}
+
+.badge-crafted {
+  background: #D1FAE5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.badge-ready {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  animation: pulseGlow 2s infinite;
+}
+
+.badge-lack {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #CBD5E1;
+}
+
+/* 왼쪽 페이지 하단 인용문 */
+.page-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #D6C7B2;
+}
+
+.left-footer {
+  text-align: center;
+}
+
+.page-quote {
+  font-style: italic;
+  font-size: 0.76rem;
+  color: #78350F;
+  opacity: 0.85;
+}
+
+/* ================= 우측 페이지: 초직관적 본문 ================= */
+.right-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-page-turn {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #F5EDE0;
+  border: 1px solid #C4B5A5;
+  border-radius: 4px;
+  color: #451E0E;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-page-turn:hover {
+  background: #451E0E;
+  color: #FEF3C7;
+  border-color: #291206;
+}
+
+.page-recipe-grade-seal {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: #B45309;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.3);
+}
+
+/* 1. 비주얼 공식 배너 (원소 아이콘 + + = 물약) */
+.visual-formula-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.1rem 0.75rem;
+  background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #FBF6EC 100%);
+  border: 2px solid #D6C7B2;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04), 0 3px 10px rgba(180, 83, 9, 0.08);
+  margin-bottom: 1rem;
+}
+
+.formula-elements-track {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.formula-elem-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.formula-elem-circle.stock-enough {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+
+.formula-elem-circle.stock-lacking {
+  border-color: #EF4444;
+  background: #FEF2F2;
+  opacity: 0.85;
+}
+
+.f-elem-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.f-elem-name {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #334155;
+  margin-top: 1px;
+}
+
+.f-elem-count {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #475569;
+}
+
+.formula-elem-circle.stock-enough .f-elem-count {
+  color: #047857;
+}
+
+.formula-elem-circle.stock-lacking .f-elem-count {
+  color: #DC2626;
+}
+
+.f-operator-plus,
+.f-operator-equal {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #92400E;
+}
+
+.formula-result-circle {
+  min-width: 78px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 12px;
+  border: 2.5px solid #8B5CF6;
+  background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+  animation: floatCauldron 3s ease-in-out infinite;
+}
+
+.formula-result-circle.rainbow-result {
+  border: 2.5px solid #F59E0B;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #EDE9FE 100%);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+}
+
+.f-result-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.f-result-name {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #2E1065;
+  margin-top: 0.2rem;
+  text-align: center;
+}
+
+/* 2. 본문 텍스트 */
+.grimoire-article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.article-title {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #291206;
+  margin: 0;
+}
+
+.article-lore {
+  font-size: 0.9rem;
+  color: #5C4033;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.grimoire-buff-banner {
+  background: #FEF3C7;
+  border: 1.5px solid #FCD34D;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.buff-box-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #B45309;
+}
+
+.buff-box-value {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #78350F;
+}
+
+/* 3. 재료 보유 점검표 */
+.material-audit-box {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #E5D7C6;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.audit-heading {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #78350F;
+}
+
+.audit-chips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.audit-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+}
+
+.audit-chip.is-pass {
+  background: #ECFDF5;
+  color: #065F46;
+  border-left: 3px solid #10B981;
+}
+
+.audit-chip.is-fail {
+  background: #FEF2F2;
+  color: #991B1B;
+  border-left: 3px solid #EF4444;
+}
+
+.audit-status-icon {
+  font-size: 0.9rem;
+}
+
+.audit-elem-text {
+  font-weight: 700;
+}
+
+.audit-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+/* 4. 하단 CTA 및 부족 알림 */
+.grimoire-cta-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn-grimoire-cta {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: 800;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-drink-active {
+  background: #8B5CF6;
+  color: #FFFFFF;
+  border: none;
+}
+.btn-drink-active:hover {
+  background: #7C3AED;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+}
+
+.btn-craft-direct {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  color: #FFFFFF;
+  border: none;
+}
+.btn-craft-direct:hover {
+  background: linear-gradient(135deg, #B45309 0%, #92400E 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(180, 83, 9, 0.35);
+}
+
+.btn-ultimate-brew {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #8B5CF6 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45) !important;
+}
+
+.grimoire-lacking-alert {
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #64748B;
+}
+
+.right-footer {
+  text-align: right;
+  margin-top: 0.5rem;
+}
+
+.page-num-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #92400E;
+}
+
+.no-recipe-in-book {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #78350F;
+}
+
+/* Grimoire 모바일 반응형: 화면이 좁을 때 1단으로 스택 */
+@media (max-width: 860px) {
+  .grimoire-pages-spread {
+    grid-template-columns: 1fr;
+  }
+  
+  .grimoire-spine-shadow {
+    display: none;
+  }
+  
+  .left-page {
+    border-right: none;
+    border-bottom: 2px dashed #D6C7B2;
+    padding-right: 1.5rem;
+  }
+  
+  .right-page {
+    padding-left: 1.5rem;
+  }
+  
+  .grimoire-leather-cover {
+    padding: 0.75rem;
+  }
+  
+  .visual-formula-display {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .formula-elem-circle {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+
+/* 4원소 궁극체 전용 레시피 & 보관함 카드 */
+.ultimate-recipe-card {
+  border: 2px solid #F59E0B !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%) !important;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.3) !important;
+}
+
+.ultimate-shelf-card {
+  border: 2px solid #8B5CF6 !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%) !important;
+  box-shadow: 0 6px 22px rgba(139, 92, 246, 0.3) !important;
+}
+
+.trophy-ultimate-rainbow {
+  border: 3px solid #F59E0B !important;
+  background: radial-gradient(circle at 50% 30%, #FFFBEB 0%, #FEF3C7 100%) !important;
+  box-shadow: 0 10px 35px rgba(245, 158, 11, 0.5), 0 0 20px rgba(139, 92, 246, 0.4) !important;
+}
+
+.modal-ultimate-dialog {
+  max-width: 520px;
+}
+
+.crafted-summary-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.crafted-summary-text strong {
+  color: var(--color-indigo);
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   3. 내 물약 보관함 탭 스타일 (Potion Inventory)
+   ========================================================================== */
+.inventory-shelf-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.potion-inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.potion-shelf-card {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.potion-shelf-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.potion-shelf-card.active-buff-card {
+  border-color: #10B981;
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+}
+
+.potion-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shelf-potion-icon {
+  font-size: 2.8rem;
+}
+
+.potion-grade-chip {
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: #FEF3C7;
+  color: #B45309;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.shelf-potion-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1E1B4B;
+}
+
+.shelf-potion-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.shelf-buff-pill {
+  background: #F1F5F9;
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.shelf-buff-pill .pill-label {
+  font-weight: 800;
+  color: var(--color-indigo);
+}
+
+.shelf-buff-pill .pill-text {
+  font-weight: 600;
+  color: #334155;
+}
+
+.shelf-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.potion-crafted-date {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.badge-active-now {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #059669;
+  background: #D1FAE5;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.empty-inventory-box {
+  background: #FFFFFF;
+  border: 2px dashed #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.empty-potion-icon {
+  font-size: 4rem;
+  opacity: 0.6;
+}
+
+.empty-inventory-box h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1E1B4B;
+}
+
+.empty-inventory-box p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 440px;
+}
+
+/* ==========================================================================
+   연금술 대성공 모달 (modal-craft-dialog)
+   ========================================================================== */
+.modal-craft-dialog {
+  max-width: 480px;
+}
+
+.craft-modal-box {
+  padding: 2.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.craft-sparkle-anim {
+  font-size: 3rem;
+  animation: floatBounce 2s infinite ease-in-out;
+}
+
+.craft-modal-box h3 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #D97706;
+}
+
+.craft-modal-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.crafted-potion-trophy {
+  background: #FFFBEB;
+  border: 2px solid #FCD34D;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+  animation: bounceIn 0.4s ease-out;
+}
+
+.trophy-potion-icon {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+}
+
+.trophy-potion-name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1E293B;
+}
+
+.trophy-grade-badge {
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: #F59E0B;
+  color: #FFFFFF;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.trophy-buff-info {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.trophy-buff-info .info-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-indigo);
+}
+
+.trophy-buff-info .info-value {
+  font-size: 1.05rem;
+  color: #1E293B;
+}
+
+.trophy-buff-info .info-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.craft-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   퀴즈 상단 활성 버프 칩
+   ========================================================================== */
+.quiz-active-buff-chip {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  animation: pulseGlow 3s infinite;
+}
+
+.cooldown-buff-badge {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-bottom: 0.3rem;
+}
+
+.tab-potion-badge {
+  background: #8B5CF6;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   모바일 반응형
+   ========================================================================== */
+@media (max-width: 768px) {
+  .elem-pick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .infusion-slots-row {
+    gap: 0.75rem;
+  }
+
+  .infusion-slot {
+    width: 110px;
+    height: 110px;
+  }
+
+  .slot-elem-icon {
+    font-size: 2.2rem;
+  }
+
+  .slot-elem-name {
+    font-size: 0.85rem;
+  }
+
+  .cauldron-pot-container {
+    width: 130px;
+    height: 130px;
+  }
+
+  .cauldron-pot {
+    width: 105px;
+    height: 105px;
+  }
+
+  .cauldron-glyph {
+    font-size: 3rem;
+  }
+}
+
+/* ==========================================================================
+   원소 순도 & 가마솥 연성 성공률 / 실패 메커니즘 스타일
+   ========================================================================== */
+.cauldron-stability-banner {
+  padding: 0.65rem 1rem;
+  border: 1.5px solid;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cauldron-stability-banner .cs-label {
+  font-weight: 700;
+}
+
+.cauldron-stability-banner .cs-rate {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+/* 융합 안정도 & 게이지 카드 */
+.stability-gauge-card {
+  border: 1.5px solid;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  margin: 0.85rem 0;
+}
+
+.gauge-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.gauge-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.gauge-percent {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.gauge-progress-track {
+  height: 9px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+
+.gauge-progress-fill {
+  height: 100%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 5px;
+}
+
+.gauge-sub-notice {
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: block;
+}
+
+/* 원소 순도 및 충족 검사표 */
+.material-audit-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  border: 1px solid #D6C7B2;
+}
+
+.audit-heading {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #451E0E;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.audit-chips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.audit-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+
+.audit-chip.is-pass {
+  border-color: #86EFAC;
+  background: #F0FDF4;
+}
+
+.audit-chip.is-fail {
+  border-color: #FECACA;
+  background: #FEF2F2;
+}
+
+.audit-status-icon {
+  font-size: 0.9rem;
+}
+
+.audit-chip-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+}
+
+.audit-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audit-elem-text {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #1E293B;
+}
+
+.audit-purity-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+}
+
+.audit-purity-tag.purity-s {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.audit-purity-tag.purity-a {
+  background: #DBEAFE;
+  color: #1E40AF;
+  border: 1px solid #93C5FD;
+}
+
+.audit-purity-tag.purity-c {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.audit-count {
+  font-size: 0.78rem;
+  color: #64748B;
+}
+
+/* 레시피 북 하단 액션 */
+.grimoire-stock-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.grimoire-stock-actions .btn {
+  flex: 1;
+}
+
+.grimoire-lacking-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 6px;
+  color: #991B1B;
+  font-size: 0.84rem;
+  font-weight: 600;
+  width: 100%;
+}
+
+/* ==========================================================================
+   물약 보관함 재고 및 지속시간 스타일
+   ========================================================================== */
+.crafted-summary-group {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.crafted-summary-bottles {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #D97706;
+  background: #FEF3C7;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid #FDE68A;
+}
+
+.potion-meta-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.potion-stock-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.potion-stock-badge.has-stock {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.potion-stock-badge.no-stock {
+  background: #F1F5F9;
+  color: #94A3B8;
+  border: 1px solid #E2E8F0;
+}
+
+.card-stock-depleted {
+  opacity: 0.78;
+}
+
+.shelf-duration-indicator {
+  font-size: 0.82rem;
+  color: #4338CA;
+  background: #EEF2FF;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  margin: 0.4rem 0 0.75rem 0;
+  font-weight: 600;
+  border: 1px solid #E0E7FF;
+}
+
+.active-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-cancel-buff-shelf {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.45rem;
+  color: #EF4444;
+  border: 1px solid #FCA5A5;
+  background: #FEF2F2;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-cancel-buff-shelf:hover {
+  background: #FEE2E2;
+}
+
+/* 상단 버프 배너 효력 표시 태그 */
+.buff-uses-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 0.15rem 0.55rem;
+  border-radius: 12px;
+  margin-left: 0.5rem;
+  border: 1px solid #FDE68A;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   연금술 성공 / 실패 모달 확장
+   ========================================================================== */
+.trophy-meta-badges {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.trophy-stock-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #047857;
+  background: #D1FAE5;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+}
+
+.info-duration-pill {
+  font-size: 0.85rem;
+  color: #4338CA;
+  background: #EEF2FF;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  margin-top: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border: 1px solid #E0E7FF;
+}
+
+.s-bonus-pill {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.craft-modal-notice-banner {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: #475569;
+  margin-bottom: 1.25rem;
+  line-height: 1.45;
+}
+
+/* 실패 모달 */
+.modal-failure-dialog {
+  max-width: 500px;
+}
+
+.failure-modal-box {
+  text-align: center;
+  border-top: 6px solid #EF4444;
+}
+
+.failure-explosion-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  animation: shake 0.6s ease;
+}
+
+.failure-modal-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #991B1B;
+  margin: 0 0 0.5rem 0;
+}
+
+.failure-modal-subtitle {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.failure-status-card {
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  border-radius: 8px;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.failure-rate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #991B1B;
+  margin-bottom: 0.35rem;
+}
+
+.failure-rate-val {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #DC2626;
+}
+
+.failure-detail-msg {
+  font-size: 0.85rem;
+  color: #B91C1C;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.failure-alchemy-tip {
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  border-radius: 8px;
+  padding: 0.85rem;
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.failure-alchemy-tip .tip-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #92400E;
+  margin-bottom: 0.35rem;
+}
+
+.failure-alchemy-tip .tip-text {
+  font-size: 0.83rem;
+  color: #78350F;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* 도감 카드 내 인벤토리 보유 수량 태그 */
+.card-stock-pill-row {
+  margin-top: 0.35rem;
+  display: flex;
+}
+
+.dict-stock-tag {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dict-stock-tag.in-stock {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.dict-stock-tag.used-out {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #E2E8F0;
+}
+

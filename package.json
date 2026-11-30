@@ -1,0 +1,19 @@
+{
+  "name": "context-alchemist",
+  "version": "1.0.0",
+  "description": "초등 문해력·어휘 추론 웹앱 '문맥 연금술사'",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "education",
+    "korean",
+    "literacy",
+    "vocabulary",
+    "elementary"
+  ],
+  "author": "SNUE",
+  "license": "MIT"
+}
